@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paid Receipt - ADFC Midterm</title>
+    <style>
+        :root {
+            --primary-bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --border-color: #e2e8f0;
+            --accent: #0f172a;
+            --success: #15803d;
+            --info-blue: #0284c7;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background-color: var(--primary-bg);
+            color: var(--text-main);
+            margin: 0;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .no-print-zone {
+            margin-bottom: 15px;
+            width: 100%;
+            max-width: 800px;
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-print { background-color: var(--accent); color: white; }
+        .btn-share { background-color: var(--info-blue); color: white; }
+
+        .instruction-banner {
+            background-color: #f0fdf4;
+            border: 1px solid #bcf0da;
+            color: #15803d;
+            padding: 15px;
+            border-radius: 8px;
+            max-width: 800px;
+            width: 100%;
+            margin-bottom: 20px;
+            box-sizing: border-box;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .container {
+            background: var(--card-bg);
+            max-width: 800px;
+            width: 100%;
+            padding: 30px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+            border-radius: 12px;
+            box-sizing: border-box;
+            position: relative;
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 3px double var(--border-color);
+            padding-bottom: 20px;
+            margin-bottom: 25px;
+        }
+
+        header h1 { margin: 0; font-size: 1.3rem; text-transform: uppercase; }
+        .receipt-label {
+            display: inline-block;
+            background: var(--success);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .receipt-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 25px;
+            font-size: 0.85rem;
+        }
+
+        .student-info {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding: 15px;
+            background: #f1f5f9;
+            border-radius: 8px;
+        }
+
+        .label { font-size: 0.65rem; color: #64748b; text-transform: uppercase; font-weight: 700; display: block; }
+        .value { font-size: 0.95rem; font-weight: 600; }
+
+        .billing-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+        }
+
+        .section { padding: 15px; }
+
+        table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+        th { text-align: left; color: #64748b; padding-bottom: 8px; border-bottom: 1px solid var(--border-color); }
+        td { padding: 10px 0; }
+
+        .total-box {
+            background: #ecfdf5;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #bcf0da;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .amount { font-size: 1.5rem; font-weight: 800; color: var(--success); }
+        .balance-row { border-top: 2px solid var(--text-main); font-weight: bold; color: #d32f2f; }
+
+        footer {
+            margin-top: 40px;
+            text-align: right;
+        }
+
+        .sig-line {
+            border-top: 1px solid #000;
+            width: 200px;
+            display: inline-block;
+            padding-top: 5px;
+            font-weight: bold;
+            font-size: 0.8rem;
+            text-align: center;
+        }
+
+        @media (min-width: 768px) {
+            .student-info { grid-template-columns: 1fr 1fr; }
+            .billing-grid { grid-template-columns: 1fr 1.5fr; }
+            .left-panel { border-right: 1px solid var(--border-color); }
+        }
+
+        @media print {
+            .no-print-zone, .instruction-banner { display: none; }
+            .container { box-shadow: none; border: 1px solid #eee; width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="instruction-banner">
+    <strong>Success:</strong> Payment for Midterm Period has been confirmed. <strong>You may now take your exam.</strong>
+</div>
+
+<div class="no-print-zone">
+    <button class="btn btn-print" onclick="window.print()">Download PDF</button>
+    <button class="btn btn-share" onclick="shareReceipt()">Share Receipt</button>
+</div>
+
+<div class="container">
+    <header>
+        <h1>Asian Development Foundation College</h1>
+        <p>Tacloban City, Philippines</p>
+        <div class="receipt-label">OFFICIAL MIDTERM PAYMENT RECEIPT</div>
+    </header>
+
+    <div class="receipt-meta">
+        <div>
+            <span class="label">OR Number</span>
+            <span class="value">OR-2026-MID-0452</span>
+        </div>
+        <div style="text-align: right;">
+            <span class="label">Date & Time Paid</span>
+            <span class="value">04/01/2026 | 02:48 PM</span>
+        </div>
+    </div>
+
+    <div class="student-info">
+        <div>
+            <span class="label">Student Name</span>
+            <span class="value">ABINA RAFAELA GRACE V.</span>
+        </div>
+        <div>
+            <span class="label">Course & Year</span>
+            <span class="value">BSCS - Year 4</span>
+        </div>
+    </div>
+
+    <div class="billing-grid">
+        <div class="section left-panel">
+            <span class="label" style="margin-bottom: 10px;">Enrolled Subjects</span>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Code</th>
+                        <th>Subject</th>
+                        <th style="text-align: right;">Units</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>0375</td><td>ITP 422</td><td style="text-align: right;">6.0</td></tr>
+                    <tr><td>0380</td><td>CSP 413L</td><td style="text-align: right;">3.0</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section">
+            <div class="total-box">
+                <span class="label">Amount Paid Today</span>
+                <div class="amount">₱ 3,348.00</div>
+                <p style="font-size: 0.75rem; margin-top: 5px; font-weight: bold; color: var(--success);">TRANSACTION STATUS: PAID</p>
+            </div>
+
+            <table>
+                <tbody>
+                    <tr><td>Total Fee Assessment</td><td style="text-align: right;">13,392.00</td></tr>
+                    <tr><td>Less: Previous Payments</td><td style="text-align: right;">-3,348.00</td></tr>
+                    <tr><td>Less: Current Payment</td><td style="text-align: right;">-3,348.00</td></tr>
+                    <tr class="balance-row">
+                        <td>TOTAL REMAINING BALANCE</td>
+                        <td style="text-align: right;">₱ 6,696.00</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <footer>
+        <div class="sig-line">VP Finance / Cashier</div>
+        <p style="font-size: 0.6rem; color: #94a3b8; margin-top: 4px;">System Verification: OK | Terminal 04</p>
+    </footer>
+</div>
+
+<script>
+    async function shareReceipt() {
+        const shareData = {
+            title: 'ADFC Payment Receipt',
+            text: 'Official Payment Receipt for ABINA RAFAELA GRACE V.',
+            url: window.location.href
+        };
+        try {
+            if (navigator.share) {
+                await navigator.share(shareData);
+            } else {
+                await navigator.clipboard.writeText(window.location.href);
+                alert('Receipt link copied!');
+            }
+        } catch (err) { console.log(err); }
+    }
+</script>
+
+</body>
+</html>
